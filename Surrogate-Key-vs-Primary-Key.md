@@ -1,0 +1,9 @@
+The definitions below describe a specific technical way to IMPLEMENT a primary key but do not really tell you what it IS. 
+
+The Codd-Date rules for data normalization is where the term ""primary key"" comes from. The idea of what is known as 3rd normal form is to define a "key" to each row in a table such that, when you know the data value of the key, you can know which specific row in the table you are referencing. 
+
+When you "normalize" the data structures, you are determining which data field or combination of fields uniquely define a row. THIS is what is known as the table's "Primary Key". 
+
+For example, if you have a row of data about me and where I live, knowing only my Zip Code does not help. There are thousands of people in my Zip Code. If you know only my first name, that doesn't help either. Many guys are named "Mark". If you know only my last name, you may have narrowed things down a bit but there are still over a dozen people in the DC area with my last name. BUT if you know my first name AND my last name AND my Zip Code, you have reliably located me. If that is the case, then in this example, the first_name plus last_name plus zip_code fields would make up the primary key. 
+
+But having a multi-field primary key can make things complicated if I need data in another table to be joined to my personal data. What if I wanted a single field to be the primary key to eliminate this complexity? I would have to make up some unique value that represented the unique combination of my first name + last name + zip code within a single value. If you were tracking me in a store's customer database, you might create a unique ID number field and call it my Customer ID. This Customer ID field is a stand-in or "surrogate" for my real primary key. Therefore, it is known as a "Surrogate Key". 
